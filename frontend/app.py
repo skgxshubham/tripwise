@@ -18,6 +18,7 @@ with st.form("budget_form"):
     mode = st.selectbox("Transport", ["bus"])
     stay = st.selectbox("Accommodation", ["budget"])
     submitted = st.form_submit_button("Estimate budget")
+    interests = st.multiselect("Interests", ["nature", "photography", "culture", "food", "adventure", "less_crowded"])
 
 if submitted:
     if end_date < start_date:
@@ -58,3 +59,25 @@ if submitted:
         st.write(f"{item.replace('_', ' ').title()}: ₹{Decimal(data[item + '_cost']):,.0f}")
 
     st.caption("Assumptions: " + "; ".join(data["assumptions"]))
+
+    try:
+        route = requests.get(f"{API_URL}/route", params={
+            "origin": origin.strip(), "destination": destination.strip(),
+            "transport_mode": mode}, timeout=10)
+        places = requests.get(f"{API_URL}/attractions", params={
+            "destination": destination.strip(), "interests": interests}, timeout=10)
+        places.raise_for_status()
+    except requests.RequestException as error:
+        st.error(f"Request failed: {error}")
+        st.stop()
+
+    if route.ok:
+        r = route.json()
+        st.subheader("Route")
+        st.write(f"About {r['distance_km']} km, {r['duration_hours']} hours ({r['source']} data)")
+
+    st.subheader("Attractions")
+    if not places.json():
+        st.info("No matching attractions in the dataset.")
+    for p in places.json():
+        st.write(f"**{p['name']}**: {p['duration_hours']} h, ₹{p['estimated_cost']}, crowd: {p['crowd_level']} (indicative)")

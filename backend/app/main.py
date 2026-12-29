@@ -4,6 +4,7 @@ from app.schemas.budget import BudgetRequest, BudgetResponse
 from app.services.budget import estimate_budget
 from fastapi import Query
 from app.services.attractions import load, search_attractions
+from app.services.routes import estimate_route
 
 app = FastAPI(title="TripWise API", version="1.0.0")
 
@@ -25,3 +26,10 @@ def destinations():
 @app.get("/api/v1/attractions")
 def attractions(destination: str, interests: list[str] = Query(default=[])):
     return search_attractions(destination, interests)
+
+@app.get("/api/v1/route")
+def route(origin: str, destination: str, transport_mode: str):
+    try:
+        return estimate_route(origin, destination, transport_mode)
+    except ValueError as error:
+        raise HTTPException(status_code=404, detail=str(error))
