@@ -1,0 +1,8 @@
+[
+  {"id":"m1","destination":"Manali","name":"Hadimba Devi Temple","category":"temple","tags":["culture","photography"],"duration_hours":1.5,"estimated_cost":"50","crowd_level":"high","source":"sample"},
+  {"id":"m2","destination":"Manali","name":"Old Manali","category":"neighbourhood","tags":["food","photography"],"duration_hours":2,"estimated_cost":"300","crowd_level":"medium","source":"sample"},
+  {"id":"m3","destination":"Manali","name":"Jogini Waterfall","category":"trek","tags":["nature","adventure","photography"],"duration_hours":3,"estimated_cost":"0","crowd_level":"low","source":"sample"},
+  {"id":"m4","destination":"Manali","name":"Van Vihar","category":"park","tags":["nature"],"duration_hours":1,"estimated_cost":"50","crowd_level":"medium","source":"sample"},
+  {"id":"m5","destination":"Manali","name":"Manu Temple","category":"temple","tags":["culture"],"duration_hours":1,"estimated_cost":"0","crowd_level":"low","source":"sample"},
+  {"id":"m6","destination":"Manali","name":"Solang Valley","category":"valley","tags":["adventure","nature"],"duration_hours":4,"estimated_cost":"1000","crowd_level":"high","source":"sample"}
+]
