@@ -5,6 +5,8 @@ from app.services.budget import estimate_budget
 from fastapi import Query
 from app.services.attractions import load, search_attractions
 from app.services.routes import estimate_route
+from app.ai.planner import generate_itinerary
+from app.schemas.trip import Itinerary, TripRequest
 
 app = FastAPI(title="TripWise API", version="1.0.0")
 
@@ -33,3 +35,13 @@ def route(origin: str, destination: str, transport_mode: str):
         return estimate_route(origin, destination, transport_mode)
     except ValueError as error:
         raise HTTPException(status_code=404, detail=str(error))
+
+@app.post("/api/v1/trips/plan", response_model=Itinerary)
+def plan_trip(trip: TripRequest):
+    try:
+        return generate_itinerary(trip)
+    except LookupError as error:
+        raise HTTPException(status_code=404, detail=str(error))
+    except Exception as error:
+        print(f"Planning failed: {error}")
+        raise HTTPException(status_code=502, detail="Could not generate a plan")

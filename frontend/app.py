@@ -18,6 +18,7 @@ with st.form("budget_form"):
     mode = st.selectbox("Transport", ["bus"])
     stay = st.selectbox("Accommodation", ["budget"])
     submitted = st.form_submit_button("Estimate budget")
+    plan_clicked = st.form_submit_button("Generate plan")
     interests = st.multiselect("Interests", ["nature", "photography", "culture", "food", "adventure", "less_crowded"])
 
 if submitted:
@@ -81,3 +82,33 @@ if submitted:
         st.info("No matching attractions in the dataset.")
     for p in places.json():
         st.write(f"**{p['name']}**: {p['duration_hours']} h, ₹{p['estimated_cost']}, crowd: {p['crowd_level']} (indicative)")
+
+if plan_clicked:
+    payload = {
+        "origin": origin.strip(), "destination": destination.strip(),
+        "start_date": start_date.isoformat(), "end_date": end_date.isoformat(),
+        "travellers": travellers, "budget_per_person": budget,
+        "transport_mode": mode, "accommodation_type": stay,
+        "interests": interests,
+    }
+    try:
+        with st.spinner("Planning your trip..."):
+            plan = requests.post(f"{API_URL}/trips/plan", json=payload, timeout=90)
+            plan.raise_for_status()
+            places = requests.get(f"{API_URL}/attractions",
+                                  params={"destination": destination.strip()}, timeout=10)
+            places.raise_for_status()
+    except requests.RequestException as error:
+        st.error(f"Could not generate the plan: {error}")
+        st.stop()
+
+    info = {p["id"]: p for p in places.json()}
+    for day in plan.json()["days"]:
+        st.subheader(f"Day {day['day']}: {day['title']}")
+        if not day["activities"]:
+            st.write("Free time or travel")
+        for activity in day["activities"]:
+            p = info[activity["attraction_id"]]
+            st.write(f"**{p['name']}** ({p['duration_hours']} h, about ₹{p['estimated_cost']})")
+            st.write(activity["note"])
+    st.caption("Notes are AI-written and not verified.")
