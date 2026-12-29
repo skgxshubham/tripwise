@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+streamlit
+google-genai
+pydantic
+pydantic-settings
+python-dotenv
+sqlalchemy
+psycopg[binary]
+alembic
+httpx
+pytest
+requests
