@@ -1,0 +1,7 @@
+{
+  "transport_one_way": { "delhi-manali": { "bus": "1500" } },
+  "room_per_night": { "manali": { "budget": "1500" } },
+  "per_person_per_day": {
+    "manali": { "food": "600", "local_transport": "300", "activities": "300" }
+  }
+}
