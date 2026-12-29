@@ -1,5 +1,8 @@
 from datetime import date
+
 from pydantic import BaseModel, Field, model_validator
+
+from app.schemas.budget import BudgetResponse
 
 class TripRequest(BaseModel):
     origin: str
@@ -30,3 +33,7 @@ class DayPlan(BaseModel):
 
 class Itinerary(BaseModel):
     days: list[DayPlan]
+
+class PlanResponse(Itinerary):
+    warnings: list[str]
+    budget: BudgetResponse

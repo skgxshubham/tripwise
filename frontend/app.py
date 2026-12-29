@@ -111,4 +111,8 @@ if plan_clicked:
             p = info[activity["attraction_id"]]
             st.write(f"**{p['name']}** ({p['duration_hours']} h, about ₹{p['estimated_cost']})")
             st.write(activity["note"])
+            result = plan.json()
+            st.write(f"Estimated cost per person: ₹{result['budget']['per_person_cost']}")
+            for warning in result["warnings"]:
+                st.warning(warning)
     st.caption("Notes are AI-written and not verified.")
